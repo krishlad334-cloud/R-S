@@ -1,0 +1,25 @@
+{
+  "name": "rohit-sadhana-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rohit & Sadhana – Premium Animated Indian Wedding Invitation Website",
+  "scripts": {
+    "dev": "node ./node_modules/next/dist/bin/next dev",
+    "build": "node ./node_modules/next/dist/bin/next build",
+    "start": "node ./node_modules/next/dist/bin/next start",
+    "lint": "node ./node_modules/eslint/bin/eslint.js ."
+  },
+  "dependencies": {
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.87.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-royal-maroon: #580b1b;
+  --color-royal-maroon-dark: #34050f;
+  --color-deep-red: #801325;
+  --color-champagne-gold: #d4af37;
+  --color-champagne-light: #f6e4ad;
+  --color-champagne-deep: #9c7419;
+  --color-ivory-white: #fdf9f2;
+  --color-warm-beige: #f2e5d0;
+  --color-ink-maroon: #2c0710;
+
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-script: var(--font-great-vibes), cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #34050f;
+    color: #2c0710;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #fdf9f2;
+    color: #2c0710;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.35);
+    color: #34050f;
+  }
+}
+
+/* Luxury Royal Gold Text & Border Utilities */
+.gold-gradient-text {
+  background: linear-gradient(
+    135deg,
+    #fff4cc 0%,
+    #e9c76b 30%,
+    #d4af37 55%,
+    #fff0b3 78%,
+    #a87f1c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-gradient-dark-text {
+  background: linear-gradient(
+    135deg,
+    #7f5911 0%,
+    #c6992c 35%,
+    #8d6514 70%,
+    #b68923 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.royal-card-surface {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 252, 245, 0.96) 0%,
+    rgba(246, 236, 217, 0.92) 100%
+  );
+  box-shadow:
+    0 20px 60px -15px rgba(52, 5, 15, 0.22),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.38);
+}
+
+.royal-maroon-surface {
+  background: radial-gradient(
+      circle at 50% 0%,
+      rgba(140, 22, 46, 0.45) 0%,
+      transparent 65%
+    ),
+    linear-gradient(175deg, #4b0817 0%, #2f040e 55%, #23030a 100%);
+}
+
+.silk-shimmer-bg {
+  background: radial-gradient(
+      ellipse at top,
+      rgba(246, 228, 173, 0.32),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at bottom,
+      rgba(212, 175, 55, 0.14),
+      transparent 65%
+    ),
+    linear-gradient(180deg, #fdf9f2 0%, #f5ead6 50%, #fdf9f2 100%);
+}
+
+.mandala-watermark {
+  background-image: url("/decorations/mandala.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+@keyframes subtleShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gold-shimmer-btn {
+  background: linear-gradient(110deg, #b88a1e 0%, #edd078 40%, #d4af37 60%, #9b7316 100%);
+  background-size: 200% 200%;
+  animation: subtleShimmer 5s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gold-shimmer-btn {
+    animation: none;
+  }
+}

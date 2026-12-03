@@ -16,7 +16,7 @@ export default function MusicPlayer({
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-[max(0.85rem,env(safe-area-inset-bottom))] right-3 z-40 max-w-[calc(100vw-1.5rem)] sm:bottom-6 sm:right-6">
       <motion.button
         type="button"
         onClick={onToggle}
@@ -24,7 +24,7 @@ export default function MusicPlayer({
         aria-pressed={isPlaying}
         whileHover={prefersReduced ? undefined : { scale: 1.05 }}
         whileTap={prefersReduced ? undefined : { scale: 0.94 }}
-        className="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-full border border-champagne-gold/70 bg-royal-maroon-dark/92 px-4 py-2 text-champagne-light shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition hover:border-champagne-light"
+        className="flex min-h-[46px] max-w-full cursor-pointer items-center gap-2.5 rounded-full border border-champagne-gold/70 bg-royal-maroon-dark/92 px-3.5 py-2 text-champagne-light shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition hover:border-champagne-light sm:min-h-[48px] sm:px-4"
       >
         <motion.span
           animate={

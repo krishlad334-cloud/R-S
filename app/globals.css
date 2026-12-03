@@ -22,13 +22,13 @@
     scroll-behavior: smooth;
     background-color: #34050f;
     color: #2c0710;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     background-color: #fdf9f2;
     color: #2c0710;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

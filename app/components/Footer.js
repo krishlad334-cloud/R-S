@@ -41,7 +41,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="royal-maroon-surface relative overflow-hidden border-t border-champagne-gold/30 px-4 py-14 text-center text-ivory-white sm:px-6 sm:py-20">
+    <footer className="royal-maroon-surface relative overflow-hidden border-t border-champagne-gold/30 px-4 pt-14 pb-24 text-center text-ivory-white sm:px-6 sm:py-20">
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-15">
         <RotatingMandala size={340} duration={90} opacity={0.35} />
       </div>
@@ -62,12 +62,12 @@ export default function Footer() {
 
           <RoyalDivider light className="my-6" />
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
             <a
               href={contactUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-champagne-gold/45 bg-black/25 px-5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-champagne-light transition hover:border-champagne-light hover:bg-black/45"
+              className="inline-flex min-h-[44px] w-full max-w-xs items-center justify-center gap-2 rounded-full border border-champagne-gold/45 bg-black/25 px-5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-champagne-light transition hover:border-champagne-light hover:bg-black/45 sm:w-auto"
             >
               <MessageCircle className="h-4 w-4 text-emerald-400" />
               <span>WhatsApp: {phoneDisplay}</span>
@@ -77,7 +77,7 @@ export default function Footer() {
               href={shareUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-champagne-gold/45 bg-black/25 px-5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-champagne-light transition hover:border-champagne-light hover:bg-black/45"
+              className="inline-flex min-h-[44px] w-full max-w-xs items-center justify-center gap-2 rounded-full border border-champagne-gold/45 bg-black/25 px-5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-champagne-light transition hover:border-champagne-light hover:bg-black/45 sm:w-auto"
             >
               <Share2 className="h-4 w-4 text-champagne-gold" />
               <span>Share Invitation</span>
@@ -87,7 +87,7 @@ export default function Footer() {
               type="button"
               onClick={scrollToTop}
               whileTap={prefersReduced ? undefined : { scale: 0.95 }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-champagne-gold/45 bg-champagne-gold/15 px-5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-champagne-light transition hover:bg-champagne-gold/30"
+              className="inline-flex min-h-[44px] w-full max-w-xs cursor-pointer items-center justify-center gap-2 rounded-full border border-champagne-gold/45 bg-champagne-gold/15 px-5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-champagne-light transition hover:bg-champagne-gold/30 sm:w-auto"
             >
               <ArrowUp className="h-4 w-4" />
               <span>Back to Top</span>

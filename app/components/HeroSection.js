@@ -24,7 +24,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="royal-maroon-surface relative flex min-h-[94vh] flex-col items-center justify-center overflow-hidden px-4 py-16 text-center text-ivory-white sm:min-h-screen sm:px-6 sm:py-24"
+      className="royal-maroon-surface relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-16 pb-20 text-center text-ivory-white sm:px-6 sm:py-24"
     >
       {/* Subtle Parallax Royal Palace Backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-30">
@@ -90,7 +90,7 @@ export default function HeroSection() {
           Shubh Vivah
         </motion.p>
 
-        <h1 className="gold-gradient-text mt-3 font-display text-4xl font-bold leading-tight tracking-wide drop-shadow-[0_6px_28px_rgba(0,0,0,0.5)] sm:text-6xl md:text-7xl">
+        <h1 className="gold-gradient-text mt-3 font-display text-[clamp(2.1rem,8.5vw,4.5rem)] font-bold leading-tight tracking-wide drop-shadow-[0_6px_28px_rgba(0,0,0,0.5)]">
           <StaggerText text={heading} delay={0.2} />
         </h1>
 

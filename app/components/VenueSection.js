@@ -66,7 +66,7 @@ export default function VenueSection() {
                 {name}
               </h3>
 
-              <p className="mt-2 font-serif text-lg text-ink-maroon/85 sm:text-xl">
+              <p className="mt-2 break-words font-serif text-base text-ink-maroon/85 sm:text-xl">
                 {addressLine1}
                 <br />
                 {addressLine2}
@@ -74,13 +74,13 @@ export default function VenueSection() {
             </div>
 
             {/* Embedded Interactive Google Maps Preview */}
-            <div className="mt-7 overflow-hidden rounded-2xl border border-champagne-gold/55 bg-warm-beige/40 shadow-inner">
+            <div className="mt-6 overflow-hidden rounded-2xl border border-champagne-gold/55 bg-warm-beige/40 shadow-inner sm:mt-7">
               <iframe
                 src={embedUrl}
                 title={`Google Maps location for ${name}`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-64 w-full border-0 sm:h-80"
+                className="h-56 w-full border-0 sm:h-72 md:h-80 lg:h-96"
                 allowFullScreen
               />
             </div>

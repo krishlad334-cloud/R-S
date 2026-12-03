@@ -40,13 +40,17 @@ export default function WeddingStory() {
           <RoyalDivider light className="my-8" />
         </RevealSection>
 
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
           {chapters.map(
             (
               { id, step, title: chapterTitle, dateLabel, description, image, imageAlt },
               idx
             ) => (
-              <RevealSection key={id} delay={idx * 0.12}>
+              <RevealSection
+                key={id}
+                delay={idx * 0.12}
+                className={idx === 2 ? "md:col-span-2 lg:col-span-1" : ""}
+              >
                 <motion.article
                   whileHover={prefersReduced ? undefined : { y: -5 }}
                   transition={{ type: "spring", stiffness: 240, damping: 20 }}

@@ -49,7 +49,7 @@ export default function OpeningAnimation({
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReduced ? 0.25 : 0.65, ease: "easeInOut" }}
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-royal-maroon-dark"
+          className="fixed inset-0 z-50 flex min-h-dvh items-center justify-center overflow-y-auto overflow-x-hidden bg-royal-maroon-dark p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Rohit and Sadhana Wedding Invitation Gate"
@@ -124,7 +124,7 @@ export default function OpeningAnimation({
                 : { opacity: 1, scale: 1, y: 0 }
             }
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 mx-4 w-full max-w-lg rounded-3xl border border-champagne-gold/50 bg-royal-maroon-dark/85 px-6 py-10 text-center shadow-[0_24px_80px_rgba(0,0,0,0.7)] backdrop-blur-md sm:px-10 sm:py-12"
+            className="relative z-10 my-auto w-full max-w-lg rounded-3xl border border-champagne-gold/50 bg-royal-maroon-dark/85 px-5 py-8 text-center shadow-[0_24px_80px_rgba(0,0,0,0.7)] backdrop-blur-md sm:px-10 sm:py-12"
           >
             <OrnamentalCorners light />
 
@@ -132,18 +132,18 @@ export default function OpeningAnimation({
               initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-champagne-light/90 sm:text-xs"
+              className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-light/90 sm:text-xs sm:tracking-[0.28em]"
             >
               {eyebrow}
             </motion.p>
 
-            <RoyalDivider light className="my-4" />
+            <RoyalDivider light className="my-3 sm:my-4" />
 
             <motion.h1
               initial={prefersReduced ? false : { opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.35, duration: 0.7 }}
-              className="gold-gradient-text font-display text-3xl font-bold tracking-[0.12em] sm:text-5xl"
+              className="gold-gradient-text font-display text-[clamp(1.6rem,6.5vw,3rem)] font-bold leading-tight tracking-[0.08em] sm:tracking-[0.12em]"
             >
               <GoldCoupleHeading text={title} />
             </motion.h1>
@@ -152,7 +152,7 @@ export default function OpeningAnimation({
               initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
-              className="mt-4 font-serif text-xl italic text-ivory-white/95 sm:text-2xl"
+              className="mt-3 font-serif text-lg italic text-ivory-white/95 sm:mt-4 sm:text-2xl"
             >
               {tagline}
             </motion.p>
@@ -161,19 +161,19 @@ export default function OpeningAnimation({
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.65, duration: 0.6 }}
-              className="mt-2 font-sans text-xs tracking-[0.2em] text-champagne-light/75 uppercase"
+              className="mt-2 font-sans text-[11px] tracking-[0.16em] text-champagne-light/75 uppercase sm:text-xs sm:tracking-[0.2em]"
             >
               {shortRange}
             </motion.p>
 
-            <div className="mt-8 flex justify-center">
+            <div className="mt-6 flex justify-center sm:mt-8">
               <motion.button
                 type="button"
                 onClick={handleOpenClick}
                 whileHover={prefersReduced ? undefined : { scale: 1.03 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                 disabled={gatesOpening}
-                className="gold-shimmer-btn group relative inline-flex min-h-[52px] w-full max-w-xs cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-display text-xs font-bold tracking-[0.18em] text-royal-maroon-dark shadow-[0_10px_35px_rgba(212,175,55,0.45)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-light sm:text-sm"
+                className="gold-shimmer-btn group relative inline-flex min-h-[50px] w-full max-w-xs cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3.5 font-display text-[11px] font-bold tracking-[0.12em] text-royal-maroon-dark shadow-[0_10px_35px_rgba(212,175,55,0.45)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-light sm:min-h-[52px] sm:gap-2.5 sm:px-7 sm:text-sm sm:tracking-[0.18em]"
               >
                 <Sparkles className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-12" />
                 <span>{buttonLabel}</span>

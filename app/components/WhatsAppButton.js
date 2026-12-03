@@ -82,7 +82,7 @@ export default function WhatsAppButton() {
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
                 <motion.a
                   href={shareUrl}
                   target="_blank"
@@ -141,7 +141,7 @@ export default function WhatsAppButton() {
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
                 <motion.a
                   href={visitNotificationUrl}
                   target="_blank"

@@ -239,7 +239,7 @@ const THEME_STYLES = {
   },
 };
 
-function EventCard({ event, index }) {
+function EventCard({ event, index, className = "" }) {
   const prefersReduced = useReducedMotion();
   const {
     theme,
@@ -285,11 +285,11 @@ function EventCard({ event, index }) {
           : title;
 
   return (
-    <RevealSection delay={index * 0.08} className="h-full">
+    <RevealSection delay={index * 0.08} className={`h-full ${className}`}>
       <motion.article
         whileHover={prefersReduced ? undefined : { y: -6 }}
         transition={{ type: "spring", stiffness: 250, damping: 22 }}
-        className={`relative flex h-full flex-col overflow-hidden rounded-[2rem] border p-6 sm:p-8 ${styles.card} ${
+        className={`relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border p-5 sm:rounded-[2rem] sm:p-7 lg:p-8 ${styles.card} ${
           isHighlight ? "lg:p-10" : ""
         }`}
       >
@@ -389,11 +389,11 @@ function EventCard({ event, index }) {
 
           <div className="flex items-start gap-3">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 opacity-80" />
-            <div>
+            <div className="min-w-0 break-words">
               <span className="font-semibold">Venue:</span>{" "}
               <span className={styles.muted}>{venue}</span>
               {address && (
-                <p className={`mt-0.5 text-xs leading-relaxed ${styles.muted}`}>
+                <p className={`mt-0.5 text-xs leading-relaxed break-words ${styles.muted}`}>
                   {address}
                 </p>
               )}
@@ -530,9 +530,14 @@ export default function WeddingEvents() {
               </p>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
               {dayOneEvents.map((event, idx) => (
-                <EventCard key={event.id} event={event} index={idx} />
+                <EventCard
+                  key={event.id}
+                  event={event}
+                  index={idx}
+                  className={idx === 2 ? "md:col-span-2 lg:col-span-1" : ""}
+                />
               ))}
             </div>
           </div>

@@ -2,15 +2,11 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Check, Copy, HeartHandshake, Send } from "lucide-react";
-import {
-  buildWhatsAppRsvpUrl,
-  weddingData,
-} from "@/data/weddingData";
+import { Send } from "lucide-react";
+import { buildWhatsAppRsvpUrl } from "@/data/weddingData";
 import { RevealSection } from "@/components/animations/MotionPrimitives";
 import {
   OrnamentalCorners,
-  RoyalBadge,
   RoyalDivider,
 } from "@/components/ui/RoyalOrnament";
 
@@ -19,8 +15,6 @@ export default function RSVPSection() {
   const [guestName, setGuestName] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [submittedUrl, setSubmittedUrl] = useState("");
-  const [copied, setCopied] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -31,31 +25,7 @@ export default function RSVPSection() {
 
     setError("");
     const url = buildWhatsAppRsvpUrl({ guestName, message });
-    setSubmittedUrl(url);
-
-    try {
-      window.open(url, "_blank", "noopener,noreferrer");
-    } catch {
-      // Fallback link rendered below if browser blocks popup
-    }
-  };
-
-  const handleCopySummary = async () => {
-    const text = [
-      "Wedding RSVP – Rohit & Sadhana",
-      `Name: ${guestName.trim()}`,
-      message.trim() ? `Message: ${message.trim()}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setCopied(false);
-    }
+    window.location.href = url;
   };
 
   return (
@@ -65,19 +35,9 @@ export default function RSVPSection() {
     >
       <div className="relative z-10 mx-auto max-w-2xl">
         <RevealSection className="text-center">
-          <RoyalBadge light>
-            <HeartHandshake className="h-3.5 w-3.5 text-champagne-gold" />
-            <span>Kindly Respond</span>
-          </RoyalBadge>
-
-          <h2 className="gold-gradient-text mt-5 font-display text-3xl font-bold tracking-wide sm:text-5xl">
-            RSVP on WhatsApp
+          <h2 className="gold-gradient-text font-display text-3xl font-bold tracking-wide sm:text-5xl">
+            RSVP &amp; Wishes
           </h2>
-
-          <p className="mx-auto mt-3 max-w-xl font-serif text-lg italic text-ivory-white/85 sm:text-2xl">
-            Send your wishes and RSVP directly on WhatsApp to{" "}
-            {weddingData.whatsapp.phoneDisplay}.
-          </p>
 
           <RoyalDivider light className="my-7" />
         </RevealSection>
@@ -91,7 +51,6 @@ export default function RSVPSection() {
             <OrnamentalCorners />
 
             <div className="space-y-5">
-              {/* Guest Name */}
               <div>
                 <label
                   htmlFor="rsvp-guest-name"
@@ -117,7 +76,6 @@ export default function RSVPSection() {
                 )}
               </div>
 
-              {/* Optional Message */}
               <div>
                 <label
                   htmlFor="rsvp-message"
@@ -136,57 +94,14 @@ export default function RSVPSection() {
                 />
               </div>
 
-              {/* Submit Button */}
               <motion.button
                 type="submit"
                 whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                 className="gold-shimmer-btn flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-6 py-3 font-sans text-sm font-bold uppercase tracking-[0.14em] text-royal-maroon-dark shadow-md transition hover:brightness-105"
               >
                 <Send className="h-4 w-4" />
-                <span>Send RSVP via WhatsApp</span>
+                <span>Send Wishes via WhatsApp</span>
               </motion.button>
-
-              {/* Direct Fallback Link & Copy Confirmation */}
-              {submittedUrl && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="rounded-xl border border-emerald-600/30 bg-emerald-50 p-4 text-center text-xs text-emerald-950"
-                >
-                  <p className="font-medium">
-                    Ready to send! If WhatsApp didn&apos;t open automatically,
-                    use the button below:
-                  </p>
-                  <div className="mt-3 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
-                    <a
-                      href={submittedUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white transition hover:bg-emerald-800"
-                    >
-                      <Send className="h-3.5 w-3.5" />
-                      <span>Open WhatsApp Chat</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={handleCopySummary}
-                      className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-emerald-700/35 bg-white px-4 py-2 font-semibold text-emerald-900 transition hover:bg-emerald-100/60"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" />
-                          <span>Copied!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>Copy Message</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </motion.div>
-              )}
             </div>
           </form>
         </RevealSection>

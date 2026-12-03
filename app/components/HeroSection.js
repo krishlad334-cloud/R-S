@@ -2,11 +2,8 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { CalendarHeart, ChevronDown, HeartHandshake, Send } from "lucide-react";
-import {
-  buildWhatsAppVisitNotificationUrl,
-  weddingData,
-} from "@/data/weddingData";
+import { CalendarHeart, ChevronDown, HeartHandshake } from "lucide-react";
+import { weddingData } from "@/data/weddingData";
 import {
   AnimatedRings,
   FallingPetals,
@@ -19,7 +16,10 @@ import { RoyalBadge, RoyalDivider } from "@/components/ui/RoyalOrnament";
 
 export default function HeroSection() {
   const prefersReduced = useReducedMotion();
-  const visitNotifyUrl = buildWhatsAppVisitNotificationUrl();
+  const {
+    hero: { heading, subtitle, backdropImage },
+    dates: { shortRange },
+  } = weddingData;
 
   return (
     <section
@@ -30,7 +30,7 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-30">
         <ParallaxBackdrop offset={36} className="h-full w-full">
           <Image
-            src={weddingData.hero.backdropImage}
+            src={backdropImage}
             alt=""
             fill
             priority
@@ -73,7 +73,7 @@ export default function HeroSection() {
         >
           <RoyalBadge light>
             <CalendarHeart className="h-3.5 w-3.5 text-champagne-gold" />
-            <span>{weddingData.dates.shortRange}</span>
+            <span>{shortRange}</span>
           </RoyalBadge>
         </motion.div>
 
@@ -91,7 +91,7 @@ export default function HeroSection() {
         </motion.p>
 
         <h1 className="gold-gradient-text mt-3 font-display text-4xl font-bold leading-tight tracking-wide drop-shadow-[0_6px_28px_rgba(0,0,0,0.5)] sm:text-6xl md:text-7xl">
-          <StaggerText text={weddingData.hero.heading} delay={0.2} />
+          <StaggerText text={heading} delay={0.2} />
         </h1>
 
         <motion.p
@@ -100,12 +100,11 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.45 }}
           className="mt-4 font-serif text-xl italic text-ivory-white/95 sm:text-3xl"
         >
-          {weddingData.hero.subtitle}
+          {subtitle}
         </motion.p>
 
         <RoyalDivider light className="my-7" />
 
-        {/* Quick Navigation CTAs */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -127,27 +126,9 @@ export default function HeroSection() {
             <span>RSVP via WhatsApp</span>
           </a>
         </motion.div>
-
-        {/* Honest Client-Side Guest Visit Notification Button */}
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.75 }}
-          className="mt-6"
-        >
-          <a
-            href={visitNotifyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-champagne-gold/30 bg-black/25 px-4 py-2 text-xs text-champagne-light/90 transition hover:border-champagne-gold/65 hover:bg-black/40"
-          >
-            <Send className="h-3.5 w-3.5 text-champagne-gold" />
-            <span>Tap to let the family know you opened the invite</span>
-          </a>
-        </motion.div>
       </div>
 
-      {/* Scroll Down Prompt */}
+      {/* Scroll Prompt */}
       <motion.a
         href="#invitation"
         aria-label="Scroll to Wedding Invitation"

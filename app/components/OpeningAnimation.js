@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Sparkles, Volume2, VolumeX } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { weddingData } from "@/data/weddingData";
 import {
   FallingPetals,
@@ -23,11 +23,15 @@ export default function OpeningAnimation({
 }) {
   const prefersReduced = useReducedMotion();
   const [gatesOpening, setGatesOpening] = useState(false);
-  const [startMusicOnOpen, setStartMusicOnOpen] = useState(false);
+
+  const {
+    openingScreen: { eyebrow, title, tagline, buttonLabel },
+    dates: { shortRange },
+  } = weddingData;
 
   const handleOpenClick = () => {
     if (gatesOpening) return;
-    if (startMusicOnOpen && onStartMusicSync) {
+    if (onStartMusicSync) {
       onStartMusicSync();
     }
     setGatesOpening(true);
@@ -93,7 +97,7 @@ export default function OpeningAnimation({
           <FallingPetals variant="rose" density="normal" />
           <GoldenParticles />
 
-          {/* Floral Corner Swag SVG Decorations */}
+          {/* Floral Corner Arch */}
           <motion.div
             aria-hidden="true"
             initial={prefersReduced ? false : { opacity: 0, y: -20 }}
@@ -130,7 +134,7 @@ export default function OpeningAnimation({
               transition={{ delay: 0.2, duration: 0.6 }}
               className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-champagne-light/90 sm:text-xs"
             >
-              {weddingData.openingScreen.eyebrow}
+              {eyebrow}
             </motion.p>
 
             <RoyalDivider light className="my-4" />
@@ -141,7 +145,7 @@ export default function OpeningAnimation({
               transition={{ delay: 0.35, duration: 0.7 }}
               className="gold-gradient-text font-display text-3xl font-bold tracking-[0.12em] sm:text-5xl"
             >
-              <GoldCoupleHeading text={weddingData.openingScreen.title} />
+              <GoldCoupleHeading text={title} />
             </motion.h1>
 
             <motion.p
@@ -150,7 +154,7 @@ export default function OpeningAnimation({
               transition={{ delay: 0.5, duration: 0.6 }}
               className="mt-4 font-serif text-xl italic text-ivory-white/95 sm:text-2xl"
             >
-              {weddingData.openingScreen.tagline}
+              {tagline}
             </motion.p>
 
             <motion.p
@@ -159,10 +163,10 @@ export default function OpeningAnimation({
               transition={{ delay: 0.65, duration: 0.6 }}
               className="mt-2 font-sans text-xs tracking-[0.2em] text-champagne-light/75 uppercase"
             >
-              {weddingData.dates.shortRange}
+              {shortRange}
             </motion.p>
 
-            <div className="mt-8 flex flex-col items-center gap-4">
+            <div className="mt-8 flex justify-center">
               <motion.button
                 type="button"
                 onClick={handleOpenClick}
@@ -172,26 +176,8 @@ export default function OpeningAnimation({
                 className="gold-shimmer-btn group relative inline-flex min-h-[52px] w-full max-w-xs cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-display text-xs font-bold tracking-[0.18em] text-royal-maroon-dark shadow-[0_10px_35px_rgba(212,175,55,0.45)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-light sm:text-sm"
               >
                 <Sparkles className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-12" />
-                <span>{weddingData.openingScreen.buttonLabel}</span>
+                <span>{buttonLabel}</span>
               </motion.button>
-
-              {/* Optional music choice inside user click gesture */}
-              <button
-                type="button"
-                onClick={() => setStartMusicOnOpen((prev) => !prev)}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-champagne-gold/30 bg-royal-maroon/60 px-4 py-1.5 text-xs text-champagne-light/90 transition hover:border-champagne-gold/60 hover:bg-royal-maroon"
-              >
-                {startMusicOnOpen ? (
-                  <Volume2 className="h-3.5 w-3.5 text-champagne-gold" />
-                ) : (
-                  <VolumeX className="h-3.5 w-3.5 text-champagne-light/65" />
-                )}
-                <span>
-                  {startMusicOnOpen
-                    ? `Playing ${weddingData.music.songTitle} when opened`
-                    : `Optional: Play ${weddingData.music.songTitle} on open`}
-                </span>
-              </button>
             </div>
           </motion.div>
         </motion.div>

@@ -1,9 +1,15 @@
 /**
  * Centralized Wedding Configuration for Rohit & Sadhana
  * ----------------------------------------------------
- * Update dates, event timings, venues, street addresses, Google Maps links,
- * audio source, and WhatsApp details in this single file.
+ * Single source of truth for couple details, dates, events,
+ * venues, Google Maps links, music configuration, and WhatsApp links.
  */
+
+export const SHIV_PARTY_PLOT_MAPS_URL =
+  "https://maps.google.com/maps?cs=0&hl=en-GB&sca_esv=8402370938308d0a&client=ms-android-oppo-terr1-rso2&udm&fvr=1&pvq=Cg0vZy8xMW4zbGxtZGtiIhUKD3NoaXYgcGFydHkgcGxvdBACGAOJAT0s_Etd40lL&lqi=ChdzaGl2IHBhcnR5IHBsb3QgYWRkcmVzcyICSAFIquSmqY60gIAIWh0QABABEAIYABgBGAIiD3NoaXYgcGFydHkgcGxvdJIBDGJhbnF1ZXRfaGFsbA&vet=10CAAQoqAOahcKEwj4zOT7jreYAxUAAAAAHQAAAAAQBw..i&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3be051006dbeb1b5:0x4b49e35d4bfc2c3d";
+
+export const SHIV_PARTY_PLOT_EMBED_URL =
+  "https://maps.google.com/maps?q=Shiv%20Party%20Plot,%204VRC%2BMV3,%20Karadva%20Rd,%20Millenium%20Park,%20Karadva%20Gam,%20Surat,%20Gujarat%20394210&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
 export const weddingData = {
   couple: {
@@ -14,14 +20,14 @@ export const weddingData = {
     groomIntro: {
       name: "Rohit",
       role: "The Groom",
-      familyNote: "With blessings of [Groom's Parents & Family]",
+      familyNote: "Blessed by Family & Loved Ones",
       description:
         "Stepping into a sacred lifelong partnership rooted in warmth, family values, and joyful celebration.",
     },
     brideIntro: {
       name: "Sadhana",
       role: "The Bride",
-      familyNote: "With blessings of [Bride's Parents & Family]",
+      familyNote: "Blessed by Family & Loved Ones",
       description:
         "Embracing a radiant new chapter filled with grace, laughter, cherished traditions, and endless love.",
     },
@@ -31,9 +37,6 @@ export const weddingData = {
     day1Label: "09 December 2026",
     day2Label: "10 December 2026",
     shortRange: "9 & 10 December 2026",
-    month: "December",
-    year: "2026",
-    // Exact target timestamp for Wedding Ceremony: 10 December 2026 at 6:00 PM IST
     countdownTargetISO: "2026-12-10T18:00:00+05:30",
   },
 
@@ -42,7 +45,6 @@ export const weddingData = {
     title: "ROHIT ❤️ SADHANA",
     tagline: "Two Hearts, One Beautiful Journey",
     buttonLabel: "OPEN WEDDING INVITATION",
-    blessingsNote: "Shubh Vivah Invitation",
   },
 
   hero: {
@@ -52,7 +54,6 @@ export const weddingData = {
   },
 
   invitation: {
-    badge: "With Divine Blessings",
     heading: "Wedding Invitation",
     paragraphs: [
       "With the blessings of our families, we joyfully invite you to celebrate the beautiful wedding of Rohit & Sadhana.",
@@ -72,37 +73,17 @@ export const weddingData = {
       "Namaste! Reaching out regarding Rohit & Sadhana's wedding invitation.",
   },
 
-  /**
-   * Separate Event Venues
-   * Add each location's street address and Google Maps URL once finalized.
-   * When `mapsUrl` is populated, a Google Maps Directions button appears automatically.
-   */
-  venues: {
-    bridesHome: {
-      id: "brides-home",
-      name: "Bride's Home (Girl's House)",
-      occasions: "09 December 2026 • Haldi, Mehndi & DJ Night",
-      timingNote: "7:00 PM to 11:00 PM",
-      address: "", // Add actual address when ready
-      mapsUrl: "", // Add Google Maps URL when actual address is provided
-    },
-    mantriPooja: {
-      id: "mantri-pooja-venue",
-      name: "To Be Confirmed.", // Editable placeholder until final Mantri Pooja location is provided
-      occasions: "10 December 2026 • Mantri Pooja",
-      timingNote: "9:00 AM",
-      address: "",
-      mapsUrl: "",
-    },
-    weddingPlot: {
-      id: "party-c-party-plot",
-      name: "Party C Party Plot",
-      occasions: "10 December 2026 • Wedding Ceremony",
-      timingNote: "6:00 PM onwards",
-      address: "", // Add actual street address when ready
-      mapsUrl: "", // Add Google Maps URL when actual address is provided
-      isMainWeddingVenue: true,
-    },
+  // Wedding Ceremony Venue ONLY (10 December 2026, 6:00 PM onwards)
+  weddingVenue: {
+    name: "Shiv Party Plot",
+    occasion: "Wedding Ceremony • 10 December 2026 • 6:00 PM onwards",
+    addressLine1: "4VRC+MV3, Karadva Rd, Millenium Park",
+    addressLine2: "Karadva Gam, Surat, Karadva, Gujarat 394210",
+    fullAddress:
+      "4VRC+MV3, Karadva Rd, Millenium Park, Karadva Gam, Surat, Karadva, Gujarat 394210",
+    mapsUrl: SHIV_PARTY_PLOT_MAPS_URL,
+    embedUrl: SHIV_PARTY_PLOT_EMBED_URL,
+    directionsLabel: "Open in Google Maps",
   },
 
   timeline: [
@@ -110,7 +91,6 @@ export const weddingData = {
       dayId: "day-1",
       dateLabel: "09 DECEMBER 2026",
       venueLabel: "Bride's Home (Girl's House)",
-      note: "All three evening celebrations take place together at the same venue.",
       entries: [
         { time: "7:00 PM", title: "Haldi Ceremony" },
         { time: "7:00 PM", title: "Mehndi Ceremony" },
@@ -120,18 +100,17 @@ export const weddingData = {
     {
       dayId: "day-2",
       dateLabel: "10 DECEMBER 2026",
-      venueLabel: "Mantri Pooja & Grand Wedding",
-      note: "Morning devotional blessings followed by the royal wedding ceremony.",
+      venueLabel: "Bride's Home & Shiv Party Plot",
       entries: [
         {
           time: "9:00 AM",
           title: "Mantri Pooja",
-          venue: "To Be Confirmed.",
+          venue: "Bride's Home (Girl's House)",
         },
         {
           time: "6:00 PM onwards",
           title: "Wedding Ceremony",
-          venue: "Party C Party Plot",
+          venue: "Shiv Party Plot, Karadva Rd, Surat",
           isHighlight: true,
         },
       ],
@@ -144,12 +123,8 @@ export const weddingData = {
       theme: "haldi",
       dayGroup: "day-1",
       date: "09 December 2026",
-      startTime: "7:00 PM",
-      endTime: "11:00 PM",
       time: "7:00 PM to 11:00 PM",
       venue: "Bride's Home (Girl's House)",
-      address: "",
-      mapsUrl: "",
       description:
         "An auspicious evening bathed in turmeric glow, fresh marigold garlands, joyful folk tunes, and warm family blessings.",
       subtitle: "Golden turmeric blessings & marigold hues",
@@ -159,12 +134,8 @@ export const weddingData = {
       theme: "mehndi",
       dayGroup: "day-1",
       date: "09 December 2026",
-      startTime: "7:00 PM",
-      endTime: "11:00 PM",
       time: "7:00 PM to 11:00 PM",
       venue: "Bride's Home (Girl's House)",
-      address: "",
-      mapsUrl: "",
       description:
         "Celebrate intricate henna artistry, emerald floral decor, cheerful dholak rhythms, and treasured moments with loved ones.",
       subtitle: "Intricate henna motifs & emerald elegance",
@@ -174,12 +145,8 @@ export const weddingData = {
       theme: "dj",
       dayGroup: "day-1",
       date: "09 December 2026",
-      startTime: "7:00 PM",
-      endTime: "11:00 PM",
       time: "7:00 PM to 11:00 PM",
       venue: "Bride's Home (Girl's House)",
-      address: "",
-      mapsUrl: "",
       description:
         "Dance the night away under dazzling lights with energetic beats, celebratory moves, and unforgettable festive spirit.",
       subtitle: "Vibrant party lights, music & dance celebration",
@@ -189,12 +156,8 @@ export const weddingData = {
       theme: "pooja",
       dayGroup: "day-2",
       date: "10 December 2026",
-      startTime: "9:00 AM",
-      endTime: "",
       time: "9:00 AM",
-      venue: "To Be Confirmed.", // Editable placeholder until final venue is decided
-      address: "",
-      mapsUrl: "",
+      venue: "Bride's Home (Girl's House)",
       description:
         "A serene morning of sacred prayers, saffron marigold offerings, and divine blessings before the grand wedding celebrations.",
       subtitle: "Sacred prayers & devotional morning blessings",
@@ -205,15 +168,14 @@ export const weddingData = {
       dayGroup: "day-2",
       isHighlight: true,
       date: "10 December 2026",
-      startTime: "6:00 PM onwards",
-      endTime: "",
       time: "6:00 PM onwards",
-      venue: "Party C Party Plot",
-      address: "",
-      mapsUrl: "",
+      venue: "Shiv Party Plot",
+      address:
+        "4VRC+MV3, Karadva Rd, Millenium Park, Karadva Gam, Surat, Karadva, Gujarat 394210",
+      mapsUrl: SHIV_PARTY_PLOT_MAPS_URL,
       description:
         "The grand royal celebration uniting Rohit & Sadhana beneath the sacred mandap—celebrating timeless vows, rose petals, and lifelong togetherness.",
-      subtitle: "The Royal Highlight • Sacred vows beneath the mandap",
+      subtitle: "Sacred vows beneath the royal mandap",
     },
   ],
 
@@ -226,8 +188,7 @@ export const weddingData = {
         id: "chapter-1",
         step: "Chapter I",
         title: "Two Hearts, One Promise",
-        dateLabel: "[Milestone Date / Place]",
-        caption: "Replace with your favorite couple photograph when ready.",
+        dateLabel: "The Beginning",
         description:
           "What began as a quiet blessing from our families blossomed into warmth, mutual admiration, and a bond built to last a lifetime.",
         image: "/images/story-1.jpg",
@@ -239,7 +200,6 @@ export const weddingData = {
         step: "Chapter II",
         title: "Colors, Henna & Celebration",
         dateLabel: "09 December 2026",
-        caption: "Haldi, Mehndi & DJ Night at Bride's Home (Girl's House).",
         description:
           "From vibrant turmeric and intricate henna to lively music under festive lights, every evening moment draws our loved ones closer.",
         image: "/images/story-2.jpg",
@@ -251,7 +211,6 @@ export const weddingData = {
         step: "Chapter III",
         title: "Forever at the Mandap",
         dateLabel: "10 December 2026",
-        caption: "Mantri Pooja & Royal Wedding Ceremony at Party C Party Plot.",
         description:
           "Surrounded by sacred fire, floral garlands, and your heartfelt blessings, Rohit & Sadhana step hand-in-hand into forever.",
         image: "/images/story-3.jpg",
@@ -264,13 +223,12 @@ export const weddingData = {
   music: {
     songTitle: "Kudmayi",
     movieTitle: "Rocky Aur Rani Kii Prem Kahaani",
-    /**
-     * Replace `/audio/kudmayi-rocky-aur-rani-placeholder.wav` with your legally
-     * licensed or personally owned audio file (e.g., `/audio/kudmayi-rocky-aur-rani.mp3`).
-     */
-    src: "/audio/kudmayi-rocky-aur-rani-placeholder.wav",
-    label: "Kudmayi",
-    hint: "Tap to play Kudmayi",
+    // Official Saregama Music YouTube video ID for Kudmayi (Film Version)
+    youtubeVideoId: "4vFw1dzXQDs",
+    // Cut first 15 seconds (Saregama intro) and start cleanly at 0:15
+    startSeconds: 15,
+    // Optional direct local audio file (e.g. "/audio/kudmayi.mp3") if provided later
+    customAudioSrc: "",
   },
 };
 
@@ -279,8 +237,10 @@ export function buildWhatsAppShareText(websiteUrl) {
   return [
     "You're warmly invited to celebrate the wedding of Rohit & Sadhana!",
     "",
-    "09 December 2026 – Haldi Ceremony, Mehndi Ceremony & DJ Night",
-    "10 December 2026 – Mantri Pooja & Wedding Ceremony (Party C Party Plot)",
+    "09 December 2026 – Haldi, Mehndi & DJ Night (Bride's Home)",
+    "10 December 2026 – Mantri Pooja (9:00 AM, Bride's Home) & Wedding Ceremony (6:00 PM onwards, Shiv Party Plot)",
+    "",
+    `Wedding Venue Google Maps: ${SHIV_PARTY_PLOT_MAPS_URL}`,
     "",
     "Please join us and bless the couple.",
     "",

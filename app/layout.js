@@ -45,14 +45,14 @@ export const metadata = {
   metadataBase: new URL(siteBaseUrl),
   title: "Rohit ❤️ Sadhana | Royal Indian Wedding Invitation",
   description:
-    "You're warmly invited to celebrate the wedding of Rohit & Sadhana! 09 December 2026 – Haldi, Mehndi & DJ Night | 10 December 2026 – Mantri Pooja & Wedding Ceremony.",
+    "You're warmly invited to celebrate the wedding of Rohit & Sadhana! 09 December 2026 – Haldi, Mehndi & DJ Night | 10 December 2026 – Mantri Pooja & Wedding Ceremony at Shiv Party Plot, Surat.",
   keywords: [
     "Rohit and Sadhana Wedding",
     "Indian Wedding Invitation",
     "Digital Wedding Invite",
     "Haldi Mehndi DJ Night",
     "Mantri Pooja",
-    "Party C Party Plot",
+    "Shiv Party Plot Surat",
     "Shubh Vivah",
   ],
   authors: [{ name: "Families of Rohit & Sadhana" }],
@@ -64,7 +64,7 @@ export const metadata = {
   openGraph: {
     title: "Rohit ❤️ Sadhana – Wedding Invitation",
     description:
-      "Together with our families, we joyfully invite you to celebrate the wedding of Rohit & Sadhana. 09 December 2026 – Haldi, Mehndi & DJ Night | 10 December 2026 – Mantri Pooja & Wedding Ceremony.",
+      "Together with our families, we joyfully invite you to celebrate the wedding of Rohit & Sadhana on 9 & 10 December 2026.",
     type: "website",
     locale: "en_IN",
     siteName: "Rohit & Sadhana Wedding Invitation",
@@ -81,7 +81,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Rohit ❤️ Sadhana – Wedding Invitation",
     description:
-      "09 December 2026 – Haldi, Mehndi & DJ Night | 10 December 2026 – Mantri Pooja & Wedding Ceremony.",
+      "09 & 10 December 2026 • Wedding Ceremony at Shiv Party Plot, Surat.",
     images: ["/images/og-wedding-preview.jpg"],
   },
 };

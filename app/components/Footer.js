@@ -21,10 +21,16 @@ const emptySubscribe = () => () => {};
 
 export default function Footer() {
   const prefersReduced = useReducedMotion();
+  const {
+    hero: { heading },
+    dates: { shortRange },
+    whatsapp: { phoneDisplay, fallbackWebsiteUrl },
+  } = weddingData;
+
   const siteUrl = useSyncExternalStore(
     emptySubscribe,
     () => window.location.href.split("#")[0],
-    () => weddingData.whatsapp.fallbackWebsiteUrl
+    () => fallbackWebsiteUrl
   );
 
   const contactUrl = buildWhatsAppContactUrl();
@@ -47,11 +53,11 @@ export default function Footer() {
           </p>
 
           <h2 className="gold-gradient-text mt-3 font-display text-3xl font-bold tracking-wide sm:text-5xl">
-            <GoldCoupleHeading text={weddingData.hero.heading} />
+            <GoldCoupleHeading text={heading} />
           </h2>
 
           <p className="mt-2 font-serif text-lg italic text-ivory-white/85 sm:text-xl">
-            {weddingData.dates.shortRange}
+            {shortRange}
           </p>
 
           <RoyalDivider light className="my-6" />
@@ -64,7 +70,7 @@ export default function Footer() {
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-champagne-gold/45 bg-black/25 px-5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-champagne-light transition hover:border-champagne-light hover:bg-black/45"
             >
               <MessageCircle className="h-4 w-4 text-emerald-400" />
-              <span>WhatsApp: {weddingData.whatsapp.phoneDisplay}</span>
+              <span>WhatsApp: {phoneDisplay}</span>
             </a>
 
             <a

@@ -58,6 +58,11 @@ export default function CountdownTimer() {
   );
   const [nowTick, setNowTick] = useState(0);
 
+  const {
+    dates: { day2Label, countdownTargetISO },
+    weddingVenue: { name: venueName },
+  } = weddingData;
+
   useEffect(() => {
     const initialId = setTimeout(() => setNowTick(Date.now()), 0);
     const timer = setInterval(() => {
@@ -70,7 +75,7 @@ export default function CountdownTimer() {
     };
   }, []);
 
-  const targetDate = new Date(weddingData.dates.countdownTargetISO);
+  const targetDate = new Date(countdownTargetISO);
   const isValidTarget = !Number.isNaN(targetDate.getTime());
 
   const timeLeft =
@@ -108,22 +113,22 @@ export default function CountdownTimer() {
           </h2>
 
           <p className="mt-3 font-serif text-lg italic text-ivory-white/90 sm:text-2xl">
-            Wedding Ceremony: {weddingData.dates.day2Label} • 6:00 PM onwards
+            Wedding Ceremony: {day2Label} • 6:00 PM onwards
           </p>
 
           <p className="mt-1.5 inline-flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-champagne-light/80">
             <MapPin className="h-3.5 w-3.5 text-champagne-gold" />
-            <span>{weddingData.venues.weddingPlot.name}</span>
+            <span>{venueName}</span>
           </p>
 
           <RoyalDivider light className="my-7" />
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
-            {units.map((unit) => (
+            {units.map(({ label, value }) => (
               <CountdownUnit
-                key={unit.label}
-                label={unit.label}
-                value={unit.value}
+                key={label}
+                label={label}
+                value={value}
                 prefersReduced={prefersReduced}
               />
             ))}

@@ -20,7 +20,6 @@ import {
 import { RevealSection } from "@/components/animations/MotionPrimitives";
 import {
   OrnamentalCorners,
-  RoyalBadge,
   RoyalDivider,
 } from "@/components/ui/RoyalOrnament";
 
@@ -58,12 +57,7 @@ export default function WhatsAppButton() {
     >
       <div className="mx-auto max-w-5xl">
         <RevealSection className="text-center">
-          <RoyalBadge>
-            <Share2 className="h-3.5 w-3.5 text-champagne-deep" />
-            <span>Share &amp; Connect</span>
-          </RoyalBadge>
-
-          <h2 className="gold-gradient-dark-text mt-5 font-display text-3xl font-bold tracking-wide sm:text-5xl">
+          <h2 className="gold-gradient-dark-text font-display text-3xl font-bold tracking-wide sm:text-5xl">
             Spread the Joy on WhatsApp
           </h2>
 

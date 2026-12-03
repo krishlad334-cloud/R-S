@@ -2,11 +2,11 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  Compass,
   Crown,
   ExternalLink,
   MapPin,
   MessageCircle,
+  Navigation,
 } from "lucide-react";
 import {
   buildWhatsAppContactUrl,
@@ -15,7 +15,6 @@ import {
 import { RevealSection } from "@/components/animations/MotionPrimitives";
 import {
   OrnamentalCorners,
-  RoyalBadge,
   RoyalDivider,
 } from "@/components/ui/RoyalOrnament";
 
@@ -23,152 +22,104 @@ export default function VenueSection() {
   const prefersReduced = useReducedMotion();
   const contactUrl = buildWhatsAppContactUrl();
 
-  const venueList = [
-    weddingData.venues.weddingPlot,
-    weddingData.venues.bridesHome,
-    weddingData.venues.mantriPooja,
-  ];
+  const {
+    weddingVenue: {
+      name,
+      occasion,
+      addressLine1,
+      addressLine2,
+      mapsUrl,
+      embedUrl,
+      directionsLabel,
+    },
+    whatsapp: { phoneDisplay },
+  } = weddingData;
 
   return (
     <section
       id="venue"
       className="silk-shimmer-bg relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-4xl">
         <RevealSection className="text-center">
-          <RoyalBadge>
-            <Compass className="h-3.5 w-3.5 text-champagne-deep" />
-            <span>Event Venues</span>
-          </RoyalBadge>
-
-          <h2 className="gold-gradient-dark-text mt-5 font-display text-3xl font-bold tracking-wide sm:text-5xl">
-            Celebration Venues
+          <h2 className="gold-gradient-dark-text font-display text-3xl font-bold tracking-wide sm:text-5xl">
+            Wedding Venue &amp; Google Maps
           </h2>
 
-          <p className="mx-auto mt-3 max-w-2xl font-serif text-lg italic text-ink-maroon/80 sm:text-xl">
-            Separate locations for each celebration so every guest arrives at
-            the right place with ease.
+          <p className="mt-3 font-serif text-lg italic text-ink-maroon/80 sm:text-xl">
+            {occasion}
           </p>
 
           <RoyalDivider className="my-7" />
         </RevealSection>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {venueList.map((venue, idx) => (
-            <RevealSection key={venue.id} delay={idx * 0.08} className="h-full">
-              <motion.div
-                whileHover={prefersReduced ? undefined : { y: -4 }}
-                className={`relative flex h-full flex-col justify-between rounded-[2rem] p-6 text-center sm:p-7 ${
-                  venue.isMainWeddingVenue
-                    ? "royal-maroon-surface border-2 border-champagne-gold/70 text-ivory-white shadow-[0_22px_55px_-12px_rgba(52,5,15,0.55)]"
-                    : "royal-card-surface text-ink-maroon"
-                }`}
+        <RevealSection delay={0.08}>
+          <div className="royal-card-surface relative overflow-hidden rounded-[2rem] p-6 sm:p-10">
+            <OrnamentalCorners />
+
+            <div className="text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-champagne-gold/60 bg-royal-maroon text-champagne-light shadow-md">
+                <Crown className="h-6 w-6" />
+              </div>
+
+              <h3 className="mt-4 font-display text-2xl font-bold text-royal-maroon sm:text-4xl">
+                {name}
+              </h3>
+
+              <p className="mt-2 font-serif text-lg text-ink-maroon/85 sm:text-xl">
+                {addressLine1}
+                <br />
+                {addressLine2}
+              </p>
+            </div>
+
+            {/* Embedded Interactive Google Maps Preview */}
+            <div className="mt-7 overflow-hidden rounded-2xl border border-champagne-gold/55 bg-warm-beige/40 shadow-inner">
+              <iframe
+                src={embedUrl}
+                title={`Google Maps location for ${name}`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-64 w-full border-0 sm:h-80"
+                allowFullScreen
+              />
+            </div>
+
+            {/* Direct Clickable Google Maps & Family Contact Buttons */}
+            <div className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+              <motion.a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                className="gold-shimmer-btn inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full px-7 py-3 font-sans text-xs font-bold uppercase tracking-[0.16em] text-royal-maroon-dark shadow-lg transition hover:brightness-105 sm:w-auto"
               >
-                <OrnamentalCorners light={venue.isMainWeddingVenue} />
+                <Navigation className="h-4 w-4" />
+                <span>{directionsLabel}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </motion.a>
 
-                <div>
-                  <div
-                    className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full border shadow ${
-                      venue.isMainWeddingVenue
-                        ? "border-champagne-gold/60 bg-champagne-gold/20 text-champagne-light"
-                        : "border-champagne-gold/60 bg-royal-maroon text-champagne-light"
-                    }`}
-                  >
-                    {venue.isMainWeddingVenue ? (
-                      <Crown className="h-5 w-5" />
-                    ) : (
-                      <MapPin className="h-5 w-5" />
-                    )}
-                  </div>
+              <motion.a
+                href={contactUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-royal-maroon/30 bg-white px-7 py-3 font-sans text-xs font-bold uppercase tracking-[0.16em] text-royal-maroon transition hover:border-royal-maroon/60 hover:bg-warm-beige/60 sm:w-auto"
+              >
+                <MessageCircle className="h-4 w-4 text-emerald-700" />
+                <span>Contact Family ({phoneDisplay})</span>
+              </motion.a>
+            </div>
 
-                  <p
-                    className={`mt-4 font-sans text-[11px] font-bold uppercase tracking-[0.18em] ${
-                      venue.isMainWeddingVenue
-                        ? "text-champagne-gold"
-                        : "text-champagne-deep"
-                    }`}
-                  >
-                    {venue.occasions}
-                  </p>
-
-                  <h3
-                    className={`mt-2 font-display text-2xl font-bold ${
-                      venue.isMainWeddingVenue
-                        ? "gold-gradient-text"
-                        : "text-royal-maroon"
-                    }`}
-                  >
-                    {venue.name}
-                  </h3>
-
-                  <p
-                    className={`mt-1.5 font-sans text-xs font-semibold ${
-                      venue.isMainWeddingVenue
-                        ? "text-ivory-white/80"
-                        : "text-deep-red"
-                    }`}
-                  >
-                    {venue.timingNote}
-                  </p>
-
-                  {venue.address ? (
-                    <p
-                      className={`mt-3 font-serif text-base leading-relaxed ${
-                        venue.isMainWeddingVenue
-                          ? "text-ivory-white/85"
-                          : "text-ink-maroon/80"
-                      }`}
-                    >
-                      {venue.address}
-                    </p>
-                  ) : (
-                    <p
-                      className={`mt-3 font-sans text-xs italic ${
-                        venue.isMainWeddingVenue
-                          ? "text-champagne-light/70"
-                          : "text-ink-maroon/60"
-                      }`}
-                    >
-                      Google Maps directions will be enabled once the exact
-                      street address is updated.
-                    </p>
-                  )}
-                </div>
-
-                {venue.mapsUrl && (
-                  <div className="mt-6">
-                    <motion.a
-                      href={venue.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-                      className="gold-shimmer-btn inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 font-sans text-xs font-bold uppercase tracking-[0.14em] text-royal-maroon-dark shadow-md transition hover:brightness-105"
-                    >
-                      <MapPin className="h-4 w-4" />
-                      <span>Google Maps</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </motion.a>
-                  </div>
-                )}
-              </motion.div>
-            </RevealSection>
-          ))}
-        </div>
-
-        {/* Direct Family Assistance CTA */}
-        <RevealSection delay={0.2} className="mt-8 text-center">
-          <motion.a
-            href={contactUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-royal-maroon/30 bg-white/90 px-7 py-3 font-sans text-xs font-bold uppercase tracking-[0.16em] text-royal-maroon shadow-sm transition hover:border-royal-maroon/60 hover:bg-warm-beige/60"
-          >
-            <MessageCircle className="h-4 w-4 text-emerald-700" />
-            <span>
-              Ask Family for Directions ({weddingData.whatsapp.phoneDisplay})
-            </span>
-          </motion.a>
+            <p className="mt-4 flex items-center justify-center gap-1.5 text-center font-sans text-xs text-ink-maroon/65">
+              <MapPin className="h-3.5 w-3.5 text-champagne-deep" />
+              <span>
+                Tap &ldquo;{directionsLabel}&rdquo; to open GPS navigation in
+                Google Maps.
+              </span>
+            </p>
+          </div>
         </RevealSection>
       </div>
     </section>

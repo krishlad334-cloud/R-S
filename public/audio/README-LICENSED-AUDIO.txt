@@ -1,14 +1,10 @@
-LICENSED AUDIO PLACEHOLDER – KUDMAYI (ROCKY AUR RANI KII PREM KAHAANI)
-=========================================================================
+OPTIONAL LOCAL AUDIO OVERRIDE – KUDMAYI (ROCKY AUR RANI KII PREM KAHAANI)
+===========================================================================
 
-To use the original song "Kudmayi" from "Rocky Aur Rani Kii Prem Kahaani":
+By default, the invitation website streams "Kudmayi" (Film Version) using the
+official Saregama Music YouTube embed (`https://www.youtube.com/watch?v=4vFw1dzXQDs`).
 
-1. Obtain a legally licensed or personally owned audio file (MP3, M4A, or WAV).
-2. Save it inside this folder (`public/audio/`), for example:
-   public/audio/kudmayi-rocky-aur-rani.mp3
-3. Open `data/weddingData.js` and update `music.src` to:
-   src: "/audio/kudmayi-rocky-aur-rani.mp3"
-
-Until then, the site plays the royalty-free placeholder file:
-`kudmayi-rocky-aur-rani-placeholder.wav`
-so the music button works smoothly across mobile and desktop browsers without broken audio errors.
+If you prefer pure direct HTML5 audio without YouTube UI using a legally licensed
+or personally owned MP3/WAV file:
+1. Save your file here (e.g. `public/audio/kudmayi.mp3`).
+2. Set `music.customAudioSrc: "/audio/kudmayi.mp3"` inside `data/weddingData.js`.
